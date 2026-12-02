@@ -12,15 +12,7 @@ const projects = [
   { name: 'Coca-Cola \u2014 Interactive Activation', category: 'Presentation design', description: 'A presentation of an interactive brand activation with face-morphing and virtual-bottle experiences.', type: 'Brand experience · Presentation', color: 'bg-[#3c1518]', kind: '1:16185', number: '16' },
   { name: 'Abhiwan \u2014 Technology Showcase', category: 'Presentation design', description: 'An immersive-technology showcase from the portfolio presentation.', type: 'Technology · Presentation', color: 'bg-[#17152c]', kind: '1:14873', number: '17' },
   { name: 'Industrial Training XR \u2014 Dark Version', category: 'Web design', description: 'The dark-theme desktop variant of the industrial XR training website.', type: 'Industrial XR · Dark variant', color: 'bg-[#161b12]', kind: '1:5369', number: '18' },
-  { name: 'Nike \u2014 Light Version', category: 'Product design', description: 'The light-theme variant of the Nike digital storefront case study.', type: 'E-commerce · Light variant', color: 'bg-[#e8eadf]', kind: '1:18934', number: '19' },
   { name: 'Mozimo \u2014 Mobile Version', category: 'Web design', description: 'The mobile website layout for the Mozimo chocolate-store experience.', type: 'E-commerce · Mobile variant', color: 'bg-[#eee1d9]', kind: '1:34867', number: '20' },
-  { name: 'Marketing Dashboard \u2014 KPI Overview', category: 'Product design', description: 'A dashboard screen bringing revenue, acquisition costs, and marketing performance together.', type: 'Analytics · Dashboard', color: 'bg-[#e6e2f4]', kind: '1:19267', number: '09' },
-  { name: 'Marketing Dashboard \u2014 Main Analytics', category: 'Product design', description: 'An analytics workspace for exploring campaign metrics and performance trends.', type: 'Analytics · Dashboard screen', color: 'bg-[#e6e2f4]', kind: '1:25528', number: '10' },
-  { name: 'Marketing Dashboard \u2014 AI Copilot', category: 'Product design', description: 'An AI insights and copilot interface within the marketing analytics product.', type: 'AI · Dashboard screen', color: 'bg-[#e6e2f4]', kind: '1:21130', number: '11' },
-  { name: 'Marketing Dashboard \u2014 Campaigns & ROI', category: 'Product design', description: 'A campaign-management screen with optimization and experiment controls.', type: 'Marketing · Dashboard screen', color: 'bg-[#e6e2f4]', kind: '1:23909', number: '12' },
-  { name: 'Marketing Dashboard \u2014 Audience Intelligence', category: 'Product design', description: 'An audience-analysis interface for reviewing and exporting customer segments.', type: 'Analytics · Dashboard screen', color: 'bg-[#e6e2f4]', kind: '1:27939', number: '13' },
-  { name: 'Marketing Dashboard \u2014 Automations', category: 'Product design', description: 'The automation-management screen from the marketing dashboard design.', type: 'Workflow · Dashboard screen', color: 'bg-[#e6e2f4]', kind: '1:30676', number: '14' },
-  { name: 'Marketing Dashboard \u2014 Settings & Integrations', category: 'Product design', description: 'A settings and integrations interface for the analytics workspace.', type: 'SaaS · Dashboard screen', color: 'bg-[#e6e2f4]', kind: '1:31104', number: '15' },
 ];
 
 const figmaFile = 'https://www.figma.com/design/0AW6wEgfoJDXLyXg39LXjW/Portfolio';
@@ -32,7 +24,7 @@ function ProjectImage({ project, onExpand }: { project: (typeof projects)[number
   return <button onClick={onExpand} aria-label={`Expand ${project.name} preview`} className={`group relative block aspect-[1.5] w-full overflow-hidden rounded-sm border border-[#46513a] text-left ${project.color}`}>
     {failed
       ? <span className="absolute inset-0 flex items-center justify-center bg-[#20281b] p-6 text-center text-sm text-[#f0f2e9]">Image unavailable. Open the full design preview.</span>
-      : <img src={`/projects/${project.number}.webp`} alt={`${project.name} — upper-half design preview`} loading="lazy" decoding="async" onError={() => setFailed(true)} className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]" />}
+      : <img src={`/projects/${project.number}.webp`} alt={`${project.name} — upper-half design preview`} loading="lazy" decoding="async" onError={() => setFailed(true)} className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025] ${project.number === '16' ? 'object-center' : 'object-top'}`} />}
     <span aria-hidden="true" className="absolute right-3 top-3 flex size-11 items-center justify-center rounded-full border border-white/20 bg-[#131610] text-[#f0f2e9] shadow-lg"><Arrow diagonal /></span>
   </button>;
 }
@@ -50,6 +42,34 @@ function FigmaPreview({ nodeId, title, interactive = false }: { nodeId: string; 
     allowFullScreen={interactive}
     onError={() => setFailed(true)}
   />;
+}
+
+const tools = ['Figma', 'React.js', 'HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'Bootstrap', 'Material UI', 'Framer', 'Webflow', 'VS Code', 'Git', 'GitHub', 'Notion', 'ChatGPT', 'Midjourney'];
+
+function ToolsMarquee() {
+  return (
+    <div className="overflow-hidden border-y border-[#343b2d] py-4 my-0">
+      <div className="flex w-max animate-marquee gap-10">
+        {[...tools, ...tools].map((tool, i) => (
+          <span key={i} className="flex items-center gap-2.5 whitespace-nowrap text-sm text-[#b6bdac]">
+            <span className="size-1.5 rounded-full bg-[#bfd58f]" />{tool}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ToolIcon({ name }: { name: string }) {
+  const icons: Record<string, JSX.Element> = {
+    figma: <svg width="55" height="55" viewBox="0 0 38 57" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5z" fill="#1ABCFE"/><path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 0 1-19 0z" fill="#0ACF83"/><path d="M19 0v19h9.5a9.5 9.5 0 0 0 0-19z" fill="#FF7262"/><path d="M0 9.5a9.5 9.5 0 0 0 9.5 9.5H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#F24E1E"/><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#A259FF"/></svg>,
+    react: <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="2.5" fill="#61DAFB"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="#61DAFB" strokeWidth="1.2" fill="none"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="#61DAFB" strokeWidth="1.2" fill="none" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="#61DAFB" strokeWidth="1.2" fill="none" transform="rotate(120 12 12)"/></svg>,
+    html5: <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 2l1.5 17L12 21l7.5-2L21 2H3z" fill="#E44D26"/><path d="M12 19.5l6-1.667L19.5 4H12v15.5z" fill="#F16529"/><path d="M12 9H8.5l.25 2.5H12V9zM12 14.5h-2.75l.167 2L12 17v-2.5z" fill="#EBEBEB"/><path d="M12 9v2.5h3l-.25 3L12 15.25V17.5l3.5-1 .5-5.5H12z" fill="white"/></svg>,
+    css3: <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 2l1.5 17L12 21l7.5-2L21 2H3z" fill="#1572B6"/><path d="M12 19.5l6-1.667L19.5 4H12v15.5z" fill="#33A9DC"/><path d="M12 9.5H8.25L8.5 12H12V9.5zM12 14.75l-2.5-.75.167 1.75L12 16.25v-1.5z" fill="#EBEBEB"/><path d="M12 9.5v2.5h3.25l-.25 2.5L12 15.25v1.5l3.5-1 .5-6H12z" fill="white"/></svg>,
+    js: <svg width="34" height="34" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="2" fill="#F7DF1E"/><text x="2" y="18" fontSize="11" fontWeight="bold" fontFamily="Arial,sans-serif" fill="#323330">JS</text></svg>,
+    tailwind: <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.9 1.35.98 1 2.09 2.15 4.6 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.9-1.35C15.62 7.15 14.51 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.9 1.35C8.38 16.85 9.49 18 12 18c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.9-1.35C10.62 13.15 9.51 12 7 12z" fill="#38BDF8"/></svg>,
+  };
+  return icons[name] ?? null;
 }
 
 function Arrow({ diagonal = false, className = '' }: { diagonal?: boolean; className?: string }) {
@@ -77,13 +97,29 @@ export default function App() {
     </header>
     <main>
       <section className="relative pb-16 pt-16 sm:pb-21 sm:pt-20">
-        <div className="mb-7 flex items-center gap-2.5 text-sm"><span className="size-2 rounded-full bg-[#bfd58f]" />Available for freelance projects</div>
+        <div className="mb-7 flex items-center gap-2.5 text-sm"><span className="size-2 rounded-full bg-[#bfd58f]" />Available for new projects</div>
         <div className="flex items-center justify-between gap-5">
           <h1 className="text-[clamp(44px,6.5vw,88px)] font-medium leading-[1.08] tracking-[-.065em]">Thoughtful design.<br />Meaningful <span className="font-serif italic text-[#bfd58f]">experiences.</span></h1>
-          <img src="/profile.jpg" alt="Vaibhav Kashyap" className="hidden shrink-0 size-80 rounded-full object-cover object-top ring-2 ring-[#bfd58f] lg:block" />
+          <div className="relative hidden lg:block shrink-0">
+            {/* Floating tool icons around profile */}
+            {[
+              { icon: 'figma', top: '-10%', left: '-18%', cls: 'float-1' },
+              { icon: 'react', top: '5%', right: '-18%', cls: 'float-2' },
+              { icon: 'html5', bottom: '10%', left: '-16%', cls: 'float-3' },
+              { icon: 'css3', bottom: '-8%', left: '20%', cls: 'float-4' },
+              { icon: 'js', top: '-8%', right: '15%', cls: 'float-5' },
+              { icon: 'tailwind', bottom: '5%', right: '-16%', cls: 'float-6' },
+            ].map(({ icon, cls, ...pos }) => (
+              <span key={icon} style={{ position: 'absolute', ...pos }} className={`flex size-11 items-center justify-center rounded-full shadow-lg ${cls}`}>
+                <ToolIcon name={icon} />
+              </span>
+            ))}
+            <img src="/profile.jpg" alt="Vaibhav Kashyap" className="size-80 rounded-full object-cover object-top ring-2 ring-[#bfd58f]" />
+          </div>
         </div>
         <div className="mt-8 flex flex-col justify-between gap-8 sm:flex-row sm:items-end"><p className="max-w-md text-base leading-7 text-[#b6bdac]">Hi, I'm <span className="font-semibold text-[#f0f2e9] text-xl">Vaibhav Kashyap</span> — a <span className="font-medium text-[#bfd58f]">Web Designer, UI/UX Designer & Frontend Developer</span> with 3 years of experience.<br className="hidden lg:block" /> I turn complex problems into simple, human experiences.</p><a href="#work" className="flex min-h-11 items-center gap-7 self-start border-b border-[#738363] pb-2 text-sm sm:self-auto">Explore my work <span className="text-xl">↓</span></a></div>
       </section>
+      <ToolsMarquee />
       <section id="work" className="scroll-mt-6 border-t border-[#343b2d] pt-10">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-6"><h2 className="flex items-start gap-3 text-2xl font-medium tracking-tight">Selected work <span className="mt-1 text-[12px] text-[#b6bdac]">({String(projects.filter(p => filter === 'All work' || p.category === filter).length).padStart(2, '0')})</span></h2><div role="group" aria-label="Filter projects" className="flex flex-wrap gap-1">{['All work', 'Product design', 'Web design', 'Presentation design'].map(item => <button key={item} onClick={() => setFilter(item)} aria-pressed={filter === item} className={`min-h-11 rounded-full px-4 text-sm transition-colors ${filter === item ? 'bg-[#bfd58f] text-[#1c2414]' : 'text-[#b6bdac] hover:bg-[#252e1e]'}`}>{item}</button>)}</div></div>
         <div className="mb-7 flex flex-wrap items-center justify-between gap-3 text-sm text-[#b6bdac]"><p>Projects, dashboard screens & design variants · Upper-half image previews</p><a href={figmaFile} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 text-[#bfd58f]">View full Figma portfolio <Arrow diagonal /></a></div>
