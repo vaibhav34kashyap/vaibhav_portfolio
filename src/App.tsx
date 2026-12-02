@@ -1,4 +1,8 @@
 import { useState } from 'react';
+import profileImg from './assets/profile.jpg';
+
+const projectImages = import.meta.glob('./assets/projects/*.webp', { eager: true, import: 'default' }) as Record<string, string>;
+const getProjectImg = (num: string) => projectImages[`./assets/projects/${num}.webp`] ?? '';
 
 const projects = [
   { name: 'Industrial Training XR', category: 'Web design', description: 'A website for next-generation industrial training and XR solutions.', type: 'Industrial XR · Website', color: 'bg-[#e8e6f3]', kind: '1:2001', number: '01' },
@@ -32,7 +36,7 @@ function ProjectImage({ project, onExpand }: { project: (typeof projects)[number
   return <button onClick={onExpand} aria-label={`Expand ${project.name} preview`} className={`group relative block aspect-[1.5] w-full overflow-hidden rounded-sm border border-[#46513a] text-left ${project.color}`}>
     {failed
       ? <span className="absolute inset-0 flex items-center justify-center bg-[#20281b] p-6 text-center text-sm text-[#f0f2e9]">Image unavailable. Open the full design preview.</span>
-      : <img src={`/projects/${project.number}.webp`} alt={`${project.name} — upper-half design preview`} loading="lazy" decoding="async" onError={() => setFailed(true)} className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]" />}
+      : <img src={getProjectImg(project.number)} alt={`${project.name} — upper-half design preview`} loading="lazy" decoding="async" onError={() => setFailed(true)} className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]" />}
     <span aria-hidden="true" className="absolute right-3 top-3 flex size-11 items-center justify-center rounded-full border border-white/20 bg-[#131610] text-[#f0f2e9] shadow-lg"><Arrow diagonal /></span>
   </button>;
 }
@@ -80,7 +84,7 @@ export default function App() {
         <div className="mb-7 flex items-center gap-2.5 text-sm"><span className="size-2 rounded-full bg-[#bfd58f]" />Available for freelance projects</div>
         <div className="flex items-center justify-between gap-5">
           <h1 className="text-[clamp(44px,6.5vw,88px)] font-medium leading-[1.08] tracking-[-.065em]">Thoughtful design.<br />Meaningful <span className="font-serif italic text-[#bfd58f]">experiences.</span></h1>
-          <img src="/profile.jpg" alt="Vaibhav Kashyap" className="hidden shrink-0 size-80 rounded-full object-cover object-top ring-2 ring-[#bfd58f] lg:block" />
+          <img src={profileImg} alt="Vaibhav Kashyap" className="hidden shrink-0 size-80 rounded-full object-cover object-top ring-2 ring-[#bfd58f] lg:block" />
         </div>
         <div className="mt-8 flex flex-col justify-between gap-8 sm:flex-row sm:items-end"><p className="max-w-md text-base leading-7 text-[#b6bdac]">Hi, I'm <span className="font-semibold text-[#f0f2e9] text-xl">Vaibhav Kashyap</span> — a <span className="font-medium text-[#bfd58f]">Web Designer, UI/UX Designer & Frontend Developer</span> with 3 years of experience.<br className="hidden lg:block" /> I turn complex problems into simple, human experiences.</p><a href="#work" className="flex min-h-11 items-center gap-7 self-start border-b border-[#738363] pb-2 text-sm sm:self-auto">Explore my work <span className="text-xl">↓</span></a></div>
       </section>
